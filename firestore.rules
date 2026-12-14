@@ -1,0 +1,47 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Only the "notes" collection exists in this project.
+    match /notes/{noteId} {
+
+      // A user may use the app only when: signed in, email verified, and an @ac.bd address.
+      function isInstitutionalUser() {
+        return request.auth != null
+          && request.auth.token.email_verified == true
+          && request.auth.token.email.lower().matches('.*@([a-z0-9-]+\\.)*ac\\.bd$');
+      }
+
+      // The note must have exactly the four allowed fields with the right types and sizes.
+      function hasValidNoteFields(data) {
+        return data.keys().hasOnly(['title', 'content', 'userId', 'createdAt'])
+          && data.title is string
+          && data.title.size() > 0
+          && data.title.size() <= 100
+          && data.content is string
+          && data.content.size() > 0
+          && data.content.size() <= 2000
+          && data.userId is string
+          && data.createdAt is timestamp;
+      }
+
+      // Read and delete: only your own notes.
+      allow read, delete: if isInstitutionalUser()
+        && resource.data.userId == request.auth.uid;
+
+      // Create: the note must belong to you and use the server time as createdAt.
+      allow create: if isInstitutionalUser()
+        && hasValidNoteFields(request.resource.data)
+        && request.resource.data.userId == request.auth.uid
+        && request.resource.data.createdAt == request.time;
+
+      // Update: only your own note; owner and creation time cannot change.
+      allow update: if isInstitutionalUser()
+        && resource.data.userId == request.auth.uid
+        && hasValidNoteFields(request.resource.data)
+        && request.resource.data.userId == resource.data.userId
+        && request.resource.data.createdAt == resource.data.createdAt;
+    }
+  }
+}
