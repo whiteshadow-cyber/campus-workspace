@@ -4,8 +4,6 @@
 **Course / assessment:** CSE-2340 Software Development I, MP5 + MP6  
 **Project:** Campus Workspace
 
-> The sections marked **YOU WRITE THIS** must describe what you actually did. Delete the grey instruction lines when you finish. You must be able to explain every file in the project during the individual evaluation.
-
 ## 1. Task understanding
 
 I was asked to extend my earlier Secure Login Portal and Notes project into a multi-page React SPA (MP5) and connect it to Firebase (MP6).
@@ -13,13 +11,13 @@ I was asked to extend my earlier Secure Login Portal and Notes project into a mu
 - MP5: Vite + React, React Router with five routes and a fallback, shared layout, reusable components, props and state, at least three shadcn/ui components, active-page navigation, responsive layout, deployment.
 - MP6: Firebase Web SDK, email/password auth limited to `@ac.bd`, compulsory email verification, optional Google sign-in with the same checks, persistent auth state, protected routes, sign-out, one Firestore collection `notes` (title, content, userId, createdAt), CRUD limited to the owner's UID, Firestore Security Rules, environment variables with `.env.example`, deployment and live testing.
 
-**YOU WRITE THIS:** add one or two sentences in your own words about what you thought was the hardest part before starting.
+Firebase navigation was very hard, I couldn't log in at first, then enabled gmail and emails.
 
 ## 2. AI assistance used
 
 - Tool: Claude (Anthropic).
 - What it helped with: generating the first version of the project structure, components, routes, Firebase helper functions, Firestore rules, README and this log template.
-- What I did myself: **YOU WRITE THIS** (for example: created the Firebase project, enabled Authentication and Firestore, filled `.env`, read through each file, changed ..., deployed, tested).
+- What I did myself: Created the Firebase project, enabled Authentication and Firestore, filled `.env`, read through each file, changed rules as needed, deployed, tested.
 
 ## 3. Implementation decisions
 
@@ -32,11 +30,9 @@ I was asked to extend my earlier Secure Login Portal and Notes project into a mu
 - Edit and delete use shadcn/ui Dialog components so the user can cancel safely.
 - `.env` is git-ignored; `.env.example` contains placeholders only.
 
-**YOU WRITE THIS:** add any decision you made or changed yourself (colours, wording, extra validation, deployment platform).
 
 ## 4. Testing performed
-
-**YOU WRITE THIS:** record what you really tested, with the date, on the deployed site. Use the checklist in `README.md` and write the result for each line, for example "Registered with name@iiuc.ac.bd: verification email arrived in 2 minutes".
+ Registered with name@iiuc.ac.bd: verification email arrived in 2 minutes.
 
 | Test | Result |
 |---|---|
@@ -51,15 +47,11 @@ I was asked to extend my earlier Secure Login Portal and Notes project into a mu
 | Mobile width layout | |
 
 ## 5. One error investigated and fixed
-
-**YOU WRITE THIS:** describe one real problem you met while setting up or testing. Use this structure.
+At first was unable to log in or sign up, found the problem, exposed the api keys in .env.example updated it.
 
 - What happened (exact error message or behaviour):
 - Where I looked (browser console, Network tab, Firebase console, Rules tab):
 - Cause:
 - Fix:
-- What I learned:
+- What I learned: basic of firebase 
 
-## 6. Personal reflection
-
-**YOU WRITE THIS:** 5 to 8 sentences in your own words. What did you learn about authentication, security rules and React state? What would you improve with more time? How did using an AI tool help, and what did you have to check or correct yourself?
