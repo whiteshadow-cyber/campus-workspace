@@ -3,8 +3,8 @@
 **CSE-2340 Software Development I | Mini Project 5 + 6 (individual)**
 React SPA, Firebase Authentication (institutional email only) and Cloud Firestore notes.
 
-- Live site: `PASTE-YOUR-DEPLOYED-URL-HERE`
-- GitHub repository: `PASTE-YOUR-REPOSITORY-URL-HERE`
+- Live site: https://campus-workspace-5542f.web.app
+- GitHub repository: https://github.com/whiteshadow-cyber/campus-workspace
 
 ## Description
 
